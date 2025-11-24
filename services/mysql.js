@@ -5,12 +5,13 @@ const connectionOptions = process.env.MYSQL_URI ?? {
   host: process.env.MYSQL_HOST || "localhost",
   port: process.env.MYSQL_PORT || 3306,
   user: process.env.MYSQL_USERNAME || "root",
-  password: process.env.MYSQL_PASSWORD || "",
-  database: process.env.MYSQL_DBNAME || ""
+  password: process.env.MYSQL_PASSWORD || "@SSKTieuBao2005",
+  database: process.env.MYSQL_DBNAME || "nodeapi",
+  dateStrings: true,
 };
 
 export const pool = mysql
   .createPool(connectionOptions)
-  .promise();
+  
 
 console.log("MySQL pool initialized");
